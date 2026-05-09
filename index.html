@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="موقع حسام رضا لتصميم المواقع والجرافيك مع مواقيت الصلاة، الأذكار، الساعة، والتاريخ."
+    />
+    <title>حسام رضا | تصميم مواقع وجرافيك</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#home" aria-label="الرئيسية">
+          <span class="brand-mark">ح</span>
+          <span>
+            <strong>حسام رضا</strong>
+            <small>Web & Graphic Designer</small>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="التنقل">
+          <a href="#home">الرئيسية</a>
+          <a href="#tools">اليوم</a>
+          <a href="#azkar">الأذكار</a>
+          <a href="#services">الخدمات</a>
+          <a href="#contact">تواصل</a>
+        </nav>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع">
+          <span class="theme-icon">☾</span>
+          <span class="theme-text">الوضع الليلي</span>
+        </button>
+      </header>
+
+      <main>
+        <section id="home" class="hero">
+          <canvas id="heroCanvas" aria-hidden="true"></canvas>
+
+          <div class="hero-text">
+            <p class="eyebrow">تصميم مواقع • جرافيك ديزاين • فوتوشوب</p>
+            <h1>حسام رضا يصمم لك موقع يبان محترم من أول نظرة.</h1>
+            <p>
+              صفحة شخصية شيك، خدمات واضحة، أدوات يومية مفيدة، وتجربة مريحة في الوضع
+              الفاتح والليلي. الفكرة هنا مش شكل وخلاص، الفكرة إن الزائر يحس إن كل
+              حاجة مترتبة.
+            </p>
+
+          <div class="hero-actions">
+              <a class="button primary" href="https://wa.me/201002041094">كلمني واتساب</a>
+              <a class="button facebook" href="https://www.facebook.com/search/top?q=Hosam%20Reda%20Asc">فيسبوك</a>
+              <a class="button ghost" href="#tools">شوف أدوات اليوم</a>
+            </div>
+
+            <div class="quick-social">
+              <a href="https://wa.me/201002041094">WhatsApp</a>
+              <a href="mailto:hosamofecail2007@gmail.com">Email</a>
+              <a href="https://www.facebook.com/search/top?q=Hosam%20Reda%20Asc">Hosam Reda Asc</a>
+            </div>
+          </div>
+
+          <aside class="hero-card">
+            <span class="floating-tag tag-web">Web Design</span>
+            <span class="floating-tag tag-ps">Photoshop</span>
+            <div class="profile-photo"></div>
+            <div class="profile-info">
+              <span>متاح لشغل جديد</span>
+              <h2>حسام رضا جاد الحق</h2>
+              <p>مصمم مواقع وجرافيك ديزاين، مهتم بالتفاصيل البسيطة اللي بتخلي الشكل أشيك.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section id="tools" class="section dashboard-section">
+          <div class="section-heading">
+            <p class="eyebrow">لوحة اليوم</p>
+            <h2>ساعة، تاريخ، ومواقيت الصلاة في مكان واحد.</h2>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="time-panel">
+              <span class="panel-title">الساعة الآن</span>
+              <strong id="clock">--:--:--</strong>
+              <p id="period">--</p>
+              <small id="dateText">جار تحميل التاريخ...</small>
+            </article>
+
+            <article class="prayer-panel">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-title">مواقيت الصلاة</span>
+                  <p id="prayerLocation">القاهرة، مصر</p>
+                </div>
+                <button class="mini-button" id="refreshPrayer" type="button">تحديث</button>
+              </div>
+
+              <div class="next-prayer">
+                <span>الصلاة القادمة</span>
+                <strong id="nextPrayer">جار الحساب...</strong>
+              </div>
+
+              <div class="prayer-list" id="prayerList" aria-live="polite"></div>
+              <p class="note" id="prayerNote">
+                يتم جلب المواقيت تلقائيا للقاهرة عند توفر الإنترنت.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="azkar" class="section azkar-section">
+          <div class="section-heading">
+            <p class="eyebrow">الأذكار</p>
+            <h2>أذكار صباح ومساء بتصميم بسيط ومريح للقراءة.</h2>
+          </div>
+
+          <div class="azkar-tabs" role="tablist" aria-label="اختيار نوع الأذكار">
+            <button class="tab-button active" type="button" data-azkar="morning">أذكار الصباح</button>
+            <button class="tab-button" type="button" data-azkar="evening">أذكار المساء</button>
+          </div>
+
+          <div class="azkar-grid" id="azkarGrid"></div>
+        </section>
+
+        <section id="services" class="section services-section">
+          <div class="section-heading">
+            <p class="eyebrow">الخدمات</p>
+            <h2>شغل عملي وشكله نضيف للناس اللي عايزة تبدأ صح.</h2>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-card">
+              <span>01</span>
+              <h3>تصميم موقع شخصي</h3>
+              <p>واجهة كاملة تعرض الاسم، المجال، الخدمات، والصور بطريقة شيك وسهلة.</p>
+            </article>
+            <article class="service-card">
+              <span>02</span>
+              <h3>صفحة خدمة</h3>
+              <p>Landing Page واضحة لمشروع أو خدمة مع زر تواصل مباشر واتساب.</p>
+            </article>
+            <article class="service-card">
+              <span>03</span>
+              <h3>جرافيك وفوتوشوب</h3>
+              <p>بوستات، بانرات، تعديل صور، وتجهيز شكل بصري مناسب للسوشيال ميديا.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section gallery-section">
+          <div class="gallery-copy">
+            <p class="eyebrow">الهوية الشخصية</p>
+            <h2>صورك موجودة بشكل أهدى وأفخم داخل التصميم.</h2>
+            <p>
+              استخدمت الصور كجزء من الهوية بدل ما تبقى مجرد صورة عادية. ومع أي صور
+              أفضل بعدين، نقدر نطلع نسخة أقوى كمان.
+            </p>
+          </div>
+          <div class="image-stack">
+            <div class="stack-image main-image"></div>
+            <div class="stack-image second-image"></div>
+          </div>
+        </section>
+
+        <section id="contact" class="section contact-section">
+          <div>
+            <p class="eyebrow">تواصل</p>
+            <h2>عايز موقع أو تصميم؟ ابعت الفكرة ونرتبها.</h2>
+            <p>
+              تواصل مباشر على واتساب أو الإيميل. لو عندك فكرة بسيطة، ابعتها زي ما هي
+              وأنا أحولها لشكل مرتب.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a href="https://wa.me/201002041094">واتساب: 01002041094</a>
+            <a href="https://www.facebook.com/search/top?q=Hosam%20Reda%20Asc">فيسبوك: Hosam Reda Asc</a>
+            <a href="tel:+201002041094">اتصال مباشر</a>
+            <a href="mailto:hosamofecail2007@gmail.com">hosamofecail2007@gmail.com</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>© 2026 حسام رضا. كل الحقوق محفوظة.</span>
+        <a href="#home">رجوع للأعلى</a>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
